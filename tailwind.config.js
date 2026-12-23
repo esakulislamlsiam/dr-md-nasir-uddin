@@ -4,27 +4,25 @@ module.exports = {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['"Hind Siliguri"', '"Noto Sans Bengali"', 'sans-serif'],
-        display: ['"Noto Sans Bengali"', '"Hind Siliguri"', 'sans-serif'],
+        sans: ['"Hind Siliguri"', 'sans-serif'],
+        serif: ['"Noto Serif Bengali"', 'serif'],
       },
       colors: {
-        brand: {
-          50: '#eef7f2',
-          100: '#d7ece0',
-          200: '#b0d9c3',
-          600: '#14824b',
-          700: '#0F6B3D',
-          800: '#0B5330',
-          900: '#073B22',
+        ink: '#14212B',
+        teal: {
+          DEFAULT: '#0E5A63',
+          dark: '#0A454C',
         },
-        navy: {
-          50: '#eff4fb',
-          100: '#dbe6f6',
-          600: '#1d4ea3',
-          700: '#133B7C',
-          800: '#0E2D60',
-          900: '#091E42',
-        },
+        soft: '#F2F6F6',
+        border: '#DDE5E6',
+        amber: '#D99A2B',
+      },
+      boxShadow: {
+        subtle: '0 1px 2px rgba(20,33,43,.06)',
+      },
+      borderRadius: {
+        card: '14px',
+        btn: '10px',
       },
     },
   },
