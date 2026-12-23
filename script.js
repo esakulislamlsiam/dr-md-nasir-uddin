@@ -1,0 +1,497 @@
+(function () {
+  'use strict';
+
+  var WA_INTL = '8801834534613';
+  var currentLang = localStorage.getItem('dmnu_lang') || 'bn';
+  var selectedMode = 'jashore';
+
+  var TEXT = {
+    bn: {
+      demoLabel: 'ডেমো ওয়েবসাইট — ক্লায়েন্ট প্রিভিউ',
+      brandName: 'ডাঃ মোঃ নাসির উদ্দীন',
+      brandRole: 'নাক, কান ও গলা রোগ বিশেষজ্ঞ • যশোর ও কালীগঞ্জ',
+      navSchedule: 'সময়সূচি',
+      navCare: 'চিকিৎসাসেবা',
+      navChambers: 'চেম্বার',
+      navSerial: 'সিরিয়াল',
+      navFaq: 'প্রশ্নোত্তর',
+      langSwitch: 'English',
+      headerCta: 'সিরিয়াল নিন',
+      workplace: 'আর্মি মেডিকেল কলেজ যশোর (সহকারী অধ্যাপক)',
+      heroName: 'ডাঃ মোঃ নাসির উদ্দীন',
+      heroSpec: 'নাক, কান ও গলা রোগ বিশেষজ্ঞ ও হেড-নেক সার্জন',
+      heroDeg: 'এম.বি.বি.এস (ঢাবি), ডি.এল.ও (বিএসএমএমইউ) — নাক, কান, গলা এবং হেড-নেক সার্জারি বিভাগ',
+      heroBmdc: 'বিএমডিসি রেজি: A-89593 • ১০ বছরের অভিজ্ঞতা',
+      btnSerial: 'অনলাইন সিরিয়াল নিন',
+      btnWhatsapp: 'সরাসরি কল: ০১৮৩৪-৫৩৪৬১৩',
+      heroWaNote: 'জেনেসিস হাসপাতাল ফোন: ০১৭১৫-২৫৫৫৫৫, ০১৭৯৫-২৫৫৫৫২ • WhatsApp সিরিয়াল: ০১৮৩৪-৫৩৪৬১৩',
+      scheduleTitle: 'সাপ্তাহিক রোগী দেখার সময়সূচি ও চেম্বার',
+      scheduleSub: 'শুক্রবার ছাড়া প্রতিদিন বিকাল ৪:০০ – রাত ৮:০০ যশোরে; প্রতি শুক্রবার সকাল ১০:০০ – বিকাল ৩:০০ কালীগঞ্জে রোগী দেখেন।',
+      jashoreTag: 'যশোর চেম্বার (৬ দিন)',
+      jashoreHosp: 'জেনেসিস হাসপাতাল, যশোর',
+      jashoreDays: 'শনি – বৃহঃ: বিকাল ৪:০০ – রাত ৮:০০',
+      jashoreHours: 'শুক্রবার বন্ধ • সিরিয়াল শুরু: ১ দিন আগে সকাল ৮:১৫ – রাত ৮:১৫',
+      jashoreFees: 'নতুন রোগী: ৳৭০০ • ফলো-আপ: ৳৬০০ (৯০ দিনের মধ্যে)',
+      jashoreAddr: '১৬২/১, হযরত গরীবশাহ রোড (ফাতেমা হাসপাতালের বিপরীতে), যশোর সদর।',
+      jashoreCall: 'সিরিয়াল (যশোর): ০১৮৩৪-৫৩৪৬১৩',
+      kaliganjTag: 'কালীগঞ্জ চেম্বার (শুক্রবার)',
+      kaliganjHosp: 'সিটি মেডিকেল অ্যান্ড ডায়াগনস্টিক সেন্টার',
+      kaliganjDays: 'প্রতি শুক্রবার',
+      kaliganjHours: 'সকাল ১০:০০ – বিকাল ৩:০০ • সিরিয়াল ১ দিন আগে সকাল ৯:২৯ থেকে',
+      kaliganjFees: 'নতুন রোগী: ৳৬০০ • ফলো-আপ: ৳৫০০ (৫০ দিনের মধ্যে)',
+      kaliganjAddr: 'মেইন বাস স্ট্যান্ড, কালীগঞ্জ, ঝিনাইদহ।',
+      kaliganjCall: 'সিরিয়াল (কালীগঞ্জ): ০১৮৩৪-৫৩৪৬১৩',
+      mapBtn: 'ম্যাপে দেখুন',
+      careTitle: 'যে সকল রোগের চিকিৎসা করা হয়',
+      careIntro: 'নাক, কান, গলা ও হেড-নেক অঞ্চলের সাধারণ ও সার্জিক্যাল সমস্যায় আধুনিক পরীক্ষা এবং চিকিৎসা পরামর্শ দেওয়া হয়।',
+      carePrivacy: 'প্রতিটি রোগীর সমস্যা মনোযোগ দিয়ে শুনে সঠিক পরীক্ষা, ওষুধ কিংবা প্রয়োজন অনুযায়ী অপারেশনের দিকনির্দেশনা দেওয়া হয়।',
+      careItems: [
+        { num: '01', mode: 'jashore', title: 'গলা ব্যথা, টনসিল ও এডেনয়েডের সমস্যা', desc: 'বারবার গলা ব্যথা, ঢোক গিলতে কষ্ট, শিশুদের নাক ডাকা ও বড় টনসিল বা এডেনয়েডের চিকিৎসা।' },
+        { num: '02', mode: 'jashore', title: 'মুখগহ্বর, মুখমণ্ডল ও জিহ্বার ক্ষত ও টিউমার', desc: 'মুখের ভেতর ও জিহ্বার দীর্ঘদিনের ঘা, সাদা দাগ বা সন্দেহজনক টিউমারের পরীক্ষা ও সার্জারি।' },
+        { num: '03', mode: 'jashore', title: 'কান পাকা, কান থেকে পুঁজ পড়া, কম শোনা, কানে ভোঁ ভোঁ শব্দ', desc: 'দীর্ঘদিনের কান পাকা, কানে সংক্রমণ, শ্রবণশক্তি হ্রাস এবং কানে ভোঁ ভোঁ শব্দ হওয়ার চিকিৎসা।' },
+        { num: '04', mode: 'jashore', title: 'নাকের অ্যালার্জি, সাইনোসাইটিস, নাক দিয়ে রক্ত পড়া', desc: 'সকালবেলা হাঁচি, নাক বন্ধ থাকা, সাইনাসের মাথাব্যথা এবং নাক দিয়ে রক্ত পড়ার চিকিৎসা।' },
+        { num: '05', mode: 'jashore', title: 'কণ্ঠস্বর বসে যাওয়া ও কণ্ঠনালির পলিপ ও টিউমার', desc: 'দীর্ঘদিন গলা ভাঙা, স্বর পরিবর্তন এবং ভোকাল কর্ডের পলিপ বা টিউমারের মূল্যায়ন।' },
+        { num: '06', mode: 'jashore', title: 'নাকের হাড় বাঁকা, মাংস বৃদ্ধি, পলিপ ও টিউমার', desc: 'ডিএনএস (DNS), নাসাল পলিপ ও নাকে মাংস বৃদ্ধির কারণে শ্বাসকষ্টের চিকিৎসা ও সার্জারি।' },
+        { num: '07', mode: 'jashore', title: 'নাক, কান, গলায় কিছু আটকে গেলে বের করা', desc: 'শিশুদের নাক-কানে পুঁতি, বীজ বা গলায় মাছের কাঁটা আটকে গেলে নিরাপদে অপসারণ।' },
+        { num: '08', mode: 'jashore', title: 'কানের পর্দা লাগানো ও মাস্টয়েড অপারেশন', desc: 'দীর্ঘদিনের কান পাকা রোগীর কানের পর্দা জোড়া লাগানো (টিমপ্যানোপ্লাস্টি) ও মাস্টয়েড অপারেশন।' }
+      ],
+      careBook: 'সিরিয়াল →',
+      bookingTitle: 'অনলাইন সিরিয়াল ফরম',
+      bookingSub: 'নিচে পছন্দের চেম্বার বেছে নিলে সেই চেম্বারের নির্দিষ্ট তারিখ ও সেশন অটো চলে আসবে। সাবমিট করলে WhatsApp-এ সিরিয়াল বার্তা তৈরি হবে।',
+      modeJashore: 'যশোর চেম্বার (জেনেসিস)',
+      modeJashoreSub: 'শনি–বৃহঃ • বিকাল ৪–৮টা • ৳৭০০',
+      modeKaliganj: 'কালীগঞ্জ চেম্বার (সিটি মেডিকেল)',
+      modeKaliganjSub: 'প্রতি শুক্রবার • সকাল ১০–৩টা • ৳৬০০',
+      lblDate: 'সম্ভাব্য তারিখ *',
+      lblSession: 'সেশন / সময় *',
+      lblName: 'রোগীর পূর্ণ নাম *',
+      lblPhone: 'আপনার মোবাইল নম্বর *',
+      lblAge: 'বয়স (বছর)',
+      lblType: 'রোগীর ধরন',
+      typeNew: 'নতুন রোগী',
+      typeFollow: 'পুরাতন / ফলো-আপ',
+      lblProblem: 'মূল সমস্যা (সংক্ষেপে)',
+      btnSubmitWa: 'WhatsApp-এ সিরিয়াল পাঠান (০১৮৩৪-৫৩৪৬১৩)',
+      asideTitle: 'চেম্বারের নিয়ম ও প্রস্তুতি',
+      asideItems: [
+        'যশোর সিরিয়াল: ০১৮৩৪-৫৩৪৬১৩ • জেনেসিস হাসপাতাল: ০১৭১৫-২৫৫৫৫৫',
+        'কালীগঞ্জ সিরিয়াল (প্রতি শুক্রবার): ০১৮৩৪-৫৩৪৬১৩ (সিটি মেডিকেল)',
+        'পূর্ববর্তী প্রেসক্রিপশন, অডিওমেট্রি / এক্স-রে রিপোর্ট থাকলে সাথে আনুন',
+        'নির্ধারিত সেশনের ১৫–২০ মিনিট আগে চেম্বারে উপস্থিত থাকুন'
+      ],
+      asideOnlineTitle: 'পরামর্শ ফি তথ্য',
+      asideOnlineDesc: 'যশোর: নতুন ৳৭০০, ফলো-আপ ৳৬০০ (৯০ দিনের মধ্যে) • কালীগঞ্জ: নতুন ৳৬০০, ফলো-আপ ৳৫০০ (৫০ দিনের মধ্যে)',
+      faqTitle: 'সাধারণ প্রশ্ন ও উত্তর',
+      faqQ1: 'কীভাবে সিরিয়াল কনফার্ম করব?',
+      faqA1: 'উপরের ফরমে চেম্বার (যশোর বা কালীগঞ্জ), তারিখ ও সেশন বেছে WhatsApp-এ সিরিয়াল পাঠান অথবা সরাসরি ০১৮৩৪-৫৩৪৬১৩ নম্বরে কল করুন।',
+      faqQ2: 'যশোর ও কালীগঞ্জে কোন কোন দিন বসেন?',
+      faqA2: 'যশোরের জেনেসিস হাসপাতালে শুক্রবার ছাড়া প্রতিদিন বিকাল ৪টা থেকে রাত ৮টা, এবং কালীগঞ্জের সিটি মেডিকেলে প্রতি শুক্রবার সকাল ১০টা থেকে বিকাল ৩টা।',
+      faqQ3: 'পরামর্শ ফি ও ফলো-আপ নিয়ম কী?',
+      faqA3: 'যশোরে নতুন রোগী ৳৭০০ এবং ৯০ দিনের মধ্যে ফলো-আপ ৳৬০০। কালীগঞ্জে নতুন রোগী ৳৬০০ এবং ৫০ দিনের মধ্যে ফলো-আপ ৳৫০০।',
+      faqQ4: 'চেম্বারে আসার সময় কী সাথে আনতে হবে?',
+      faqA4: 'আগের চিকিৎসা ও অডিওমেট্রি/এক্স-রে/সিটি স্ক্যান রিপোর্ট এবং চলমান ওষুধের তালিকা বা পাতা সাথে আনবেন।',
+      footerRole: 'এম.বি.বি.এস (ঢাবি), ডি.এল.ও (বিএসএমএমইউ) • বিএমডিসি রেজি: A-89593',
+      footerNotice: 'এই ওয়েবসাইটের তথ্য রোগীর সচেতনতা ও চেম্বার সময়সূচি জানার জন্য; জরুরি অবস্থায় নিকটস্থ হাসপাতালে যোগাযোগ করুন।',
+      footerCreditLabel: 'ডিজাইন ও ডেভলপড বাই',
+      stickyCall: 'কল: ০১৮৩৪-৫৩৪৬১৩',
+      stickyWa: 'অনলাইন সিরিয়াল'
+    },
+    en: {
+      demoLabel: 'Demo Website — Client Preview',
+      brandName: 'Dr. Md. Nasir Uddin',
+      brandRole: 'ENT Specialist & Head-Neck Surgeon • Jashore & Kaliganj',
+      navSchedule: 'Schedule',
+      navCare: 'Treatments',
+      navChambers: 'Chambers',
+      navSerial: 'Serial',
+      navFaq: 'FAQ',
+      langSwitch: 'বাংলা',
+      headerCta: 'Book Serial',
+      workplace: 'Army Medical College Jashore (Assistant Professor)',
+      heroName: 'Dr. Md. Nasir Uddin',
+      heroSpec: 'ENT Specialist & Head-Neck Surgeon',
+      heroDeg: 'MBBS (DU), DLO (BSMMU) — Dept. of ENT & Head-Neck Surgery',
+      heroBmdc: 'BMDC Reg. No: A-89593 • 10 Years Experience',
+      btnSerial: 'Book Online Serial',
+      btnWhatsapp: 'Call Desk: 01834-534613',
+      heroWaNote: 'Genesis Hospital Desk: 01715-255555, 01795-255552 • Serial & WhatsApp: 01834-534613',
+      scheduleTitle: 'Weekly Visiting Schedule & Chambers',
+      scheduleSub: 'Sat–Thu (4:00 PM – 8:00 PM) at Genesis Hospital, Jashore; Every Friday (10:00 AM – 3:00 PM) at City Medical, Kaliganj.',
+      jashoreTag: 'Jashore Chamber (6 Days)',
+      jashoreHosp: 'Genesis Hospital, Jashore',
+      jashoreDays: 'Sat – Thu: 4:00 PM – 8:00 PM',
+      jashoreHours: 'Closed Friday • Booking opens 1 day prior (8:15 AM – 8:15 PM)',
+      jashoreFees: 'New Visit: ৳700 • Follow-up: ৳600 (within 90 days)',
+      jashoreAddr: '162/1, Hazrat Garib Shah Road (Opposite Fatema Hospital), Jashore Sadar.',
+      jashoreCall: 'Serial (Jashore): 01834-534613',
+      kaliganjTag: 'Kaliganj Chamber (Friday)',
+      kaliganjHosp: 'City Medical & Diagnostic Center',
+      kaliganjDays: 'Every Friday',
+      kaliganjHours: '10:00 AM – 3:00 PM • Booking opens 1 day prior (9:29 AM – 8:29 PM)',
+      kaliganjFees: 'New Visit: ৳600 • Follow-up: ৳500 (within 50 days)',
+      kaliganjAddr: 'Main Bus Stand, Kaliganj, Jhenaidah.',
+      kaliganjCall: 'Serial (Kaliganj): 01834-534613',
+      mapBtn: 'View Map',
+      careTitle: 'ENT & Head-Neck Conditions Treated',
+      careIntro: 'Evidence-based clinical evaluation, outpatient procedures, and ENT surgery.',
+      carePrivacy: 'Careful clinical assessment and transparent medical or surgical planning for every patient.',
+      careItems: [
+        { num: '01', mode: 'jashore', title: 'Sore Throat, Tonsillitis & Adenoid Problems', desc: 'Recurrent throat infection, swallowing pain, snoring in children, and enlarged tonsils/adenoids.' },
+        { num: '02', mode: 'jashore', title: 'Oral Cavity, Facial & Tongue Lesions or Tumors', desc: 'Evaluation and management for chronic mouth ulcers, white patches, and head-neck lumps.' },
+        { num: '03', mode: 'jashore', title: 'Ear Discharge, Hearing Loss & Tinnitus', desc: 'Care for chronic ear infection, pus discharge, hearing reduction, and ringing sensations.' },
+        { num: '04', mode: 'jashore', title: 'Nasal Allergy, Sinusitis & Epistaxis', desc: 'Targeted care for allergic sneezing, blocked nose, sinus headache, and nosebleeds.' },
+        { num: '05', mode: 'jashore', title: 'Hoarseness, Vocal Cord Polyps & Laryngeal Tumors', desc: 'Endoscopic evaluation of prolonged voice change and vocal cord growths.' },
+        { num: '06', mode: 'jashore', title: 'Deviated Septum, Turbinate Hypertrophy & Polyps', desc: 'Medical and surgical management for chronic nasal blockage (DNS / polyps).' },
+        { num: '07', mode: 'jashore', title: 'Foreign Body Removal (Ear, Nose & Throat)', desc: 'Safe office removal of beads, seeds, or fish bones from ear, nose, or throat.' },
+        { num: '08', mode: 'jashore', title: 'Tympanoplasty & Mastoid Surgery', desc: 'Surgical repair of perforated eardrum and mastoid surgery for chronic ear disease.' }
+      ],
+      careBook: 'Book →',
+      bookingTitle: 'Online Serial Form',
+      bookingSub: 'Select a chamber below to filter upcoming dates and sessions automatically. Submitting prepares your WhatsApp serial request.',
+      modeJashore: 'Jashore Chamber (Genesis)',
+      modeJashoreSub: 'Sat–Thu • 4:00–8:00 PM • ৳700',
+      modeKaliganj: 'Kaliganj Chamber (City Medical)',
+      modeKaliganjSub: 'Friday • 10:00 AM–3:00 PM • ৳600',
+      lblDate: 'Visiting Date *',
+      lblSession: 'Session / Time *',
+      lblName: 'Patient Full Name *',
+      lblPhone: 'Your Mobile Number *',
+      lblAge: 'Age (Years)',
+      lblType: 'Patient Type',
+      typeNew: 'New Patient',
+      typeFollow: 'Follow-up Patient',
+      lblProblem: 'Brief Symptoms',
+      btnSubmitWa: 'Send Serial on WhatsApp (01834-534613)',
+      asideTitle: 'Booking Rules & Preparation',
+      asideItems: [
+        'Jashore Serial Desk: 01834-534613 • Genesis Hospital: 01715-255555',
+        'Kaliganj Serial Desk (Fridays): 01834-534613 (City Medical)',
+        'Bring previous prescriptions, audiometry, X-ray, or CT reports if done',
+        'Please arrive 15–20 minutes prior to your scheduled session'
+      ],
+      asideOnlineTitle: 'Consultation Fee Summary',
+      asideOnlineDesc: 'Jashore: New ৳700, Follow-up ৳600 (within 90 days) • Kaliganj: New ৳600, Follow-up ৳500 (within 50 days)',
+      faqTitle: 'Frequently Asked Questions',
+      faqQ1: 'How do I confirm my serial?',
+      faqA1: 'Choose Jashore or Kaliganj in the form above, pick your date and session to send on WhatsApp, or call 01834-534613 directly.',
+      faqQ2: 'Which days are the two chambers open?',
+      faqA2: 'Genesis Hospital Jashore runs Sat–Thu from 4:00 PM to 8:00 PM. City Medical Kaliganj runs every Friday from 10:00 AM to 3:00 PM.',
+      faqQ3: 'What are the consultation and follow-up fees?',
+      faqA3: 'At Jashore: New ৳700, follow-up ৳600 (90 days). At Kaliganj: New ৳600, follow-up ৳500 (50 days).',
+      faqQ4: 'What should I bring to the chamber?',
+      faqA4: 'Previous prescriptions, hearing/audiometry tests, X-ray/CT reports, and your current list of medicines.',
+      footerRole: 'MBBS (DU), DLO (BSMMU) • BMDC Reg: A-89593',
+      footerNotice: 'Information on this site is for patient guidance and scheduling only; visit an emergency department for urgent care.',
+      footerCreditLabel: 'Design & Developed by',
+      stickyCall: 'Call 01834-534613',
+      stickyWa: 'Online Serial'
+    }
+  };
+
+  var DAY_NAMES_BN = ['রবিবার', 'সোমবার', 'মঙ্গলবার', 'বুধবার', 'বৃহস্পতিবার', 'শুক্রবার', 'শনিবার'];
+  var DAY_NAMES_EN = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  var MONTHS_BN = ['জানুয়ারি', 'ফেব্রুয়ারি', 'মার্চ', 'এপ্রিল', 'মে', 'জুন', 'জুলাই', 'আগস্ট', 'সেপ্টেম্বর', 'অক্টোবর', 'নভেম্বর', 'ডিসেম্বর'];
+  var MONTHS_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  var BN_DIGITS = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+
+  function toBn(val) {
+    return String(val).replace(/\d/g, function (d) { return BN_DIGITS[Number(d)]; });
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function getDhakaNow() {
+    var params = new URLSearchParams(window.location.search);
+    var dayMap = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+    var fmt = new Intl.DateTimeFormat('en-US', {
+      timeZone: 'Asia/Dhaka',
+      year: 'numeric', month: '2-digit', day: '2-digit', weekday: 'short', hour: '2-digit', hour12: false
+    });
+    var parts = Object.fromEntries(fmt.formatToParts(new Date()).map(function (p) { return [p.type, p.value]; }));
+    var y = Number(parts.year), m = Number(parts.month), d = Number(parts.day);
+    var weekday = dayMap[parts.weekday] || 0;
+    var hour = parseInt(parts.hour, 10) % 24;
+
+    var testDay = params.get('testDay');
+    var testHour = params.get('testHour');
+    if (testDay && Object.prototype.hasOwnProperty.call(dayMap, testDay)) {
+      var target = dayMap[testDay];
+      var diff = (target - weekday + 7) % 7;
+      var shifted = new Date(Date.UTC(y, m - 1, d + diff));
+      y = shifted.getUTCFullYear();
+      m = shifted.getUTCMonth() + 1;
+      d = shifted.getUTCDate();
+      weekday = target;
+    }
+    if (testHour !== null && /^\d{1,2}$/.test(testHour)) {
+      hour = Math.max(0, Math.min(23, parseInt(testHour, 10)));
+    }
+    return { y: y, m: m, d: d, weekday: weekday, hour: hour };
+  }
+
+  function computeLiveStatus(now) {
+    var isEn = currentLang === 'en';
+    var wd = now.weekday, h = now.hour;
+    if (wd === 5) {
+      if (h >= 10 && h < 15) {
+        return { open: true, text: isEn ? 'Open Now in Kaliganj (City Medical) • Until 3:00 PM' : 'এখন কালীগঞ্জে রোগী দেখছেন (সিটি মেডিকেল) • বিকাল ৩টা পর্যন্ত' };
+      }
+      if (h < 10) {
+        return { open: false, text: isEn ? 'Friday in Kaliganj • Opens 10:00 AM – 3:00 PM' : 'আজ শুক্রবার কালীগঞ্জ চেম্বার • সকাল ১০টা – বিকাল ৩টা বসবেন' };
+      }
+      return { open: false, text: isEn ? 'Closed Now • Next: Saturday 4:00 PM in Jashore' : 'এখন বন্ধ • আগামীকাল শনি বিকাল ৪টায় যশোরে বসবেন' };
+    }
+    if (h >= 16 && h < 20) {
+      return { open: true, text: isEn ? 'Open Now in Jashore (Genesis Hospital) • Until 8:00 PM' : 'এখন যশোরে রোগী দেখছেন (জেনেসিস হাসপাতাল) • রাত ৮টা পর্যন্ত' };
+    }
+    if (h < 16) {
+      return { open: false, text: isEn ? 'Today in Jashore (Genesis Hospital) • Opens 4:00 PM – 8:00 PM' : 'আজ যশোর চেম্বার • বিকাল ৪:০০ – রাত ৮:০০ পর্যন্ত বসবেন' };
+    }
+    var nextWd = (wd + 1) % 7;
+    if (nextWd === 5) {
+      return { open: false, text: isEn ? 'Closed Now • Tomorrow Friday 10:00 AM in Kaliganj' : 'এখন বন্ধ • আগামীকাল শুক্রবার সকাল ১০টায় কালীগঞ্জে বসবেন' };
+    }
+    return { open: false, text: isEn ? 'Closed Now • Tomorrow 4:00 PM – 8:00 PM in Jashore' : 'এখন বন্ধ • আগামীকাল বিকাল ৪টায় যশোরে বসবেন' };
+  }
+
+  function renderWeekStrip(now) {
+    var el = document.getElementById('week-strip');
+    if (!el) return;
+    var isEn = currentLang === 'en';
+    var order = [6, 0, 1, 2, 3, 4, 5];
+    var names = {
+      0: isEn ? 'Sunday' : 'রবিবার',
+      1: isEn ? 'Monday' : 'সোমবার',
+      2: isEn ? 'Tuesday' : 'মঙ্গলবার',
+      3: isEn ? 'Wednesday' : 'বুধবার',
+      4: isEn ? 'Thursday' : 'বৃহঃ',
+      5: isEn ? 'Friday' : 'শুক্রবার',
+      6: isEn ? 'Saturday' : 'শনিবার'
+    };
+
+    el.innerHTML = order.map(function (wd) {
+      var isKaliganj = wd === 5;
+      var isToday = wd === now.weekday;
+      var place = isKaliganj ? (isEn ? 'Kaliganj' : 'কালীগঞ্জ') : (isEn ? 'Jashore' : 'যশোর');
+      var time = isKaliganj ? (isEn ? '10 AM – 3 PM' : '১০টা – ৩টা') : (isEn ? '4:00 – 8 PM' : '৪টা – ৮টা');
+      var todayBadge = isToday ? '<span class="week-today-tag">' + (isEn ? 'Today' : 'আজ') + '</span>' : '';
+      return '<div class="week-cell ' + (isKaliganj ? 'is-kaliganj ' : '') + (isToday ? 'is-today' : '') + '">' +
+        '<span class="week-day">' + names[wd] + '</span>' +
+        '<span class="week-place">' + place + '</span>' +
+        '<span class="week-time">' + time + '</span>' +
+        todayBadge +
+        '</div>';
+    }).join('');
+  }
+
+  function renderCareList() {
+    var el = document.getElementById('care-list');
+    if (!el) return;
+    var t = TEXT[currentLang];
+    el.innerHTML = t.careItems.map(function (item) {
+      return '<li class="care-row">' +
+        '<span class="care-num">' + item.num + '</span>' +
+        '<div class="care-body"><h3>' + item.title + '</h3><p>' + item.desc + '</p></div>' +
+        '<a href="#booking" class="care-book-link" data-preselect-mode="' + item.mode + '">' + t.careBook + '</a>' +
+        '</li>';
+    }).join('');
+
+    el.querySelectorAll('[data-preselect-mode]').forEach(function (a) {
+      a.addEventListener('click', function () {
+        selectBookingMode(a.getAttribute('data-preselect-mode'));
+      });
+    });
+  }
+
+  function getUpcomingDates(mode, count) {
+    var now = getDhakaNow();
+    var allowed = mode === 'kaliganj' ? [5] : [6, 0, 1, 2, 3, 4];
+    var closeH = mode === 'kaliganj' ? 15 : 20;
+    var skipToday = allowed.indexOf(now.weekday) !== -1 && now.hour >= closeH;
+    var list = [];
+    for (var offset = skipToday ? 1 : 0; offset < 45 && list.length < count; offset++) {
+      var dt = new Date(Date.UTC(now.y, now.m - 1, now.d + offset));
+      var dy = dt.getUTCDay();
+      if (allowed.indexOf(dy) !== -1) {
+        var yy = dt.getUTCFullYear(), mm = dt.getUTCMonth() + 1, dd = dt.getUTCDate();
+        var iso = yy + '-' + String(mm).padStart(2, '0') + '-' + String(dd).padStart(2, '0');
+        var label = currentLang === 'en'
+          ? DAY_NAMES_EN[dy] + ', ' + dd + ' ' + MONTHS_EN[mm - 1] + ' ' + yy
+          : DAY_NAMES_BN[dy] + ', ' + toBn(dd) + ' ' + MONTHS_BN[mm - 1] + ' ' + toBn(yy);
+        list.push({ value: iso, label: label });
+      }
+    }
+    return list;
+  }
+
+  function selectBookingMode(mode) {
+    selectedMode = mode === 'kaliganj' ? 'kaliganj' : 'jashore';
+    document.querySelectorAll('.mode-btn').forEach(function (btn) {
+      var active = btn.getAttribute('data-mode') === selectedMode;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+
+    var hint = document.getElementById('schedule-hint');
+    var dateSel = document.getElementById('f-date');
+    var sessSel = document.getElementById('f-session');
+    var isEn = currentLang === 'en';
+
+    if (hint) {
+      hint.textContent = selectedMode === 'kaliganj'
+        ? (isEn ? 'Kaliganj Chamber (City Medical) • Every Friday 10:00 AM – 3:00 PM • Fee: ৳600 (Follow-up ৳500)' : 'কালীগঞ্জ চেম্বার (সিটি মেডিকেল) • প্রতি শুক্রবার সকাল ১০:০০ – বিকাল ৩:০০ • ফি: নতুন ৳৬০০ / ফলো-আপ ৳৫০০')
+        : (isEn ? 'Jashore Chamber (Genesis Hospital) • Sat–Thu 4:00 PM – 8:00 PM • Fee: ৳700 (Follow-up ৳600)' : 'যশোর চেম্বার (জেনেসিস হাসপাতাল) • শনি–বৃহঃ বিকাল ৪:০০ – রাত ৮:০০ • ফি: নতুন ৳৭০০ / ফলো-আপ ৳৬০০');
+    }
+
+    if (dateSel) {
+      var dates = getUpcomingDates(selectedMode, 6);
+      dateSel.innerHTML = dates.map(function (d) {
+        return '<option value="' + escapeHtml(d.value) + '" data-label="' + escapeHtml(d.label) + '">' + escapeHtml(d.label) + '</option>';
+      }).join('');
+    }
+
+    if (sessSel) {
+      var sessions = selectedMode === 'kaliganj'
+        ? (isEn ? ['10:00 AM – 12:30 PM', '12:30 PM – 3:00 PM'] : ['সকাল ১০:০০ – দুপুর ১২:৩০', 'দুপুর ১২:৩০ – বিকাল ৩:০০'])
+        : (isEn ? ['4:00 PM – 6:00 PM', '6:00 PM – 8:00 PM'] : ['বিকাল ৪:০০ – সন্ধ্যা ৬:০০', 'সন্ধ্যা ৬:০০ – রাত ৮:০০']);
+      sessSel.innerHTML = sessions.map(function (s) {
+        return '<option value="' + escapeHtml(s) + '">' + escapeHtml(s) + '</option>';
+      }).join('');
+    }
+  }
+
+  function applyLanguage() {
+    document.documentElement.lang = currentLang;
+    var t = TEXT[currentLang];
+    document.querySelectorAll('[data-i18n]').forEach(function (el) {
+      var k = el.getAttribute('data-i18n');
+      if (t[k] !== undefined) el.textContent = t[k];
+    });
+
+    var asideUl = document.getElementById('aside-list');
+    if (asideUl) {
+      asideUl.innerHTML = t.asideItems.map(function (line) { return '<li>' + escapeHtml(line) + '</li>'; }).join('');
+    }
+
+    renderCareList();
+    var now = getDhakaNow();
+    renderWeekStrip(now);
+
+    var st = computeLiveStatus(now);
+    var liveBox = document.getElementById('hero-live-status');
+    var liveTxt = document.getElementById('hero-live-text');
+    if (liveBox && liveTxt) {
+      liveTxt.textContent = st.text;
+      liveBox.classList.toggle('is-closed', !st.open);
+    }
+
+    selectBookingMode(selectedMode);
+  }
+
+  function init() {
+    var now = getDhakaNow();
+    selectedMode = now.weekday === 5 ? 'kaliganj' : 'jashore';
+
+    var menuToggle = document.getElementById('menu-toggle');
+    var mobileNav = document.getElementById('mobile-nav');
+    if (menuToggle && mobileNav) {
+      menuToggle.addEventListener('click', function () {
+        var open = mobileNav.hidden;
+        mobileNav.hidden = !open;
+        menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+      mobileNav.querySelectorAll('a').forEach(function (a) {
+        a.addEventListener('click', function () {
+          mobileNav.hidden = true;
+          menuToggle.setAttribute('aria-expanded', 'false');
+        });
+      });
+    }
+
+    var langBtn = document.getElementById('lang-toggle');
+    if (langBtn) {
+      langBtn.addEventListener('click', function () {
+        currentLang = currentLang === 'bn' ? 'en' : 'bn';
+        localStorage.setItem('dmnu_lang', currentLang);
+        applyLanguage();
+      });
+    }
+
+    var revealEls = document.querySelectorAll('[data-reveal]');
+    if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+      revealEls.forEach(function (el) { io.observe(el); });
+    } else {
+      revealEls.forEach(function (el) { el.classList.add('is-visible'); });
+    }
+
+    document.querySelectorAll('.mode-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () { selectBookingMode(btn.getAttribute('data-mode')); });
+    });
+
+    document.querySelectorAll('[data-book-chamber]').forEach(function (el) {
+      el.addEventListener('click', function () {
+        selectBookingMode(el.getAttribute('data-book-chamber'));
+      });
+    });
+
+    var form = document.getElementById('serial-form');
+    if (form) {
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var err = document.getElementById('form-error');
+        var info = document.getElementById('form-info');
+        if (err) err.hidden = true;
+        if (info) info.hidden = true;
+
+        var dateSel = document.getElementById('f-date');
+        var dateLabel = dateSel && dateSel.selectedOptions[0] ? dateSel.selectedOptions[0].getAttribute('data-label') : '';
+        var sessionVal = document.getElementById('f-session')?.value || '';
+        var name = (document.getElementById('f-name')?.value || '').trim();
+        var phone = (document.getElementById('f-phone')?.value || '').trim();
+        var age = (document.getElementById('f-age')?.value || '').trim();
+        var pType = document.getElementById('f-type')?.value || '';
+        var problem = (document.getElementById('f-problem')?.value || '').trim();
+        var isEn = currentLang === 'en';
+
+        if (name.length < 2 || phone.replace(/\D+/g, '').length < 10) {
+          if (err) {
+            err.textContent = isEn ? 'Please fill in patient name and valid mobile number.' : 'অনুগ্রহ করে রোগীর নাম ও সঠিক মোবাইল নম্বর দিন।';
+            err.hidden = false;
+          }
+          return;
+        }
+
+        var chName = selectedMode === 'kaliganj'
+          ? (isEn ? 'City Medical & Diagnostic Center, Kaliganj' : 'সিটি মেডিকেল অ্যান্ড ডায়াগনস্টিক সেন্টার, কালীগঞ্জ')
+          : (isEn ? 'Genesis Hospital, Jashore' : 'জেনেসিস হাসপাতাল, যশোর');
+
+        var waMsg = isEn
+          ? 'Assalamu Alaikum, I would like to book a serial with Dr. Md. Nasir Uddin.\nChamber: ' + chName + '\nDate: ' + dateLabel + '\nSession: ' + sessionVal + '\nPatient Name: ' + name + '\nMobile: ' + phone + (age ? '\nAge: ' + age : '') + '\nType: ' + pType + (problem ? '\nProblem: ' + problem : '')
+          : 'আসসালামু আলাইকুম, আমি ডাঃ মোঃ নাসির উদ্দীন স্যারের চেম্বারে সিরিয়াল নিতে চাই।\nচেম্বার: ' + chName + '\nতারিখ: ' + dateLabel + '\nসেশন: ' + sessionVal + '\nরোগীর নাম: ' + name + '\nমোবাইল: ' + phone + (age ? '\nবয়স: ' + age : '') + '\nধরন: ' + pType + (problem ? '\nসমস্যা: ' + problem : '');
+
+        var waUrl = 'https://wa.me/' + WA_INTL + '?text=' + encodeURIComponent(waMsg);
+        if (info) {
+          info.innerHTML = escapeHtml(chName + ' • ' + dateLabel + ' (' + sessionVal + ')') +
+            ' — <a href="' + escapeHtml(waUrl) + '" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;font-weight:700">' +
+            (isEn ? 'Open WhatsApp Now' : 'WhatsApp খুলুন') + '</a>';
+          info.hidden = false;
+        }
+        window.open(waUrl, '_blank', 'noopener,noreferrer');
+      });
+    }
+
+    applyLanguage();
+  }
+
+  document.addEventListener('DOMContentLoaded', init);
+})();
