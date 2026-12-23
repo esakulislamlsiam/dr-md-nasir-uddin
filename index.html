@@ -111,7 +111,7 @@
     <section id="top" class="hero">
       <div class="container hero-grid">
         <div>
-          <div class="hero-badge-row">
+          <div class="hero-badge-row hero-anim anim-d1">
             <div id="hero-live-status" class="hero-live-pill" role="status" aria-live="polite">
               <span class="live-dot" aria-hidden="true"></span>
               <span id="hero-live-text">আজ যশোর চেম্বার • বিকাল ৪:০০ – রাত ৮:০০</span>
@@ -119,13 +119,13 @@
             <span class="hero-workplace-tag" data-i18n="workplaceChip">সহকারী অধ্যাপক • আর্মি মেডিকেল কলেজ যশোর</span>
           </div>
 
-          <h1 data-i18n="heroName">ডাঃ মোঃ নাসির উদ্দীন</h1>
-          <p class="hero-specialty" data-i18n="heroSpec">নাক, কান ও গলা রোগ বিশেষজ্ঞ ও হেড-নেক সার্জন</p>
-          <p class="hero-degrees" data-i18n="heroDeg">এম.বি.বি.এস (ঢাবি), ডি.এল.ও (বিএসএমএমইউ)</p>
-          <p class="hero-dept" data-i18n="heroDept">নাক, কান, গলা এবং হেড-নেক সার্জারি বিভাগ — আর্মি মেডিকেল কলেজ যশোর</p>
+          <h1 class="hero-anim anim-d2" data-i18n="heroName">ডাঃ মোঃ নাসির উদ্দীন</h1>
+          <p class="hero-specialty hero-anim anim-d2" data-i18n="heroSpec">নাক, কান ও গলা রোগ বিশেষজ্ঞ ও হেড-নেক সার্জন</p>
+          <p class="hero-degrees hero-anim anim-d3" data-i18n="heroDeg">এম.বি.বি.এস (ঢাবি), ডি.এল.ও (বিএসএমএমইউ)</p>
+          <p class="hero-dept hero-anim anim-d3" data-i18n="heroDept">নাক, কান, গলা এবং হেড-নেক সার্জারি বিভাগ — আর্মি মেডিকেল কলেজ যশোর</p>
 
           <!-- ২ চেম্বার ও ফি-র দ্রুত কার্ড -->
-          <div class="hero-chambers-mini">
+          <div class="hero-chambers-mini hero-anim anim-d4">
             <div class="mini-ch-card">
               <strong data-i18n="miniJashoreTitle">যশোর: জেনেসিস হাসপাতাল</strong>
               <span class="num" data-i18n="miniJashoreTime">শনি–বৃহঃ • বিকাল ৪:০০ – রাত ৮:০০</span>
@@ -138,15 +138,15 @@
             </div>
           </div>
 
-          <div class="hero-cta-row">
+          <div class="hero-cta-row hero-anim anim-d5">
             <a href="#booking" class="btn btn-emerald" data-i18n="btnSerial">অনলাইন সিরিয়াল নিন</a>
             <a href="tel:01834534613" class="btn btn-navy num" data-i18n="btnCall">কল: ০১৮৩৪-৫৩৪৬১৩</a>
-            <a href="https://wa.me/8801834534613" target="_blank" rel="noopener noreferrer" class="btn btn-outline" data-i18n="btnWaHero">WhatsApp মেসেজ</a>
+            <a href="https://wa.me/8801834534613" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-wa-full" data-i18n="btnWaHero">WhatsApp মেসেজ</a>
           </div>
-          <p class="hero-phone-note num" data-i18n="heroNote">জেনেসিস হাসপাতাল ফোন: ০১৭১৫-২৫৫৫৫৫, ০১৭৯৫-২৫৫৫৫২, ০২-৪৭৭৭৬১৪৭৪, ০২-৪৭৯৭৬৯৪১৪</p>
+          <p class="hero-phone-note num hero-anim anim-d5" data-i18n="heroNote">জেনেসিস হাসপাতাল ফোন: ০১৭১৫-২৫৫৫৫৫, ০১৭৯৫-২৫৫৫৫২, ০২-৪৭৭৭৬১৪৭৪, ০২-৪৭৯৭৬৯৪১৪</p>
         </div>
 
-        <div class="hero-portrait-card">
+        <div class="hero-portrait-card hero-anim anim-d3">
           <div class="portrait-frame">
             <img src="assets/images/dr-nasir-portrait.webp" alt="ডাঃ মোঃ নাসির উদ্দীন" width="400" height="400" fetchpriority="high" decoding="async">
           </div>
@@ -159,7 +159,7 @@
     </section>
 
     <!-- ২. সাপ্তাহিক সময়সূচি, দুই চেম্বার ও গুগল ম্যাপ -->
-    <section id="schedule" class="section chambers-section">
+    <section id="schedule" class="section chambers-section" data-reveal>
       <div class="container">
         <div class="section-header">
           <span class="section-kicker" data-i18n="scheduleKicker">দুই জেলার চেম্বার</span>
@@ -236,7 +236,7 @@
     </section>
 
     <!-- ৩. চিকিৎসাসেবা (ফিল্টার ট্যাবসহ ৮টি ENT রোগ) -->
-    <section id="care" class="section care-section">
+    <section id="care" class="section care-section" data-reveal>
       <div class="container">
         <div class="section-header">
           <span class="section-kicker" data-i18n="careKicker">ইএনটি সেবাসমূহ</span>
@@ -256,7 +256,7 @@
     </section>
 
     <!-- ৪. পরিচিতি ও শিক্ষা-অভিজ্ঞতা -->
-    <section id="about" class="section about-section">
+    <section id="about" class="section about-section" data-reveal>
       <div class="container">
         <div class="section-header">
           <span class="section-kicker" data-i18n="aboutKicker">চিকিৎসক পরিচিতি</span>
@@ -281,7 +281,7 @@
     </section>
 
     <!-- ৫. অনলাইন সিরিয়াল ফরম -->
-    <section id="booking" class="section booking-section">
+    <section id="booking" class="section booking-section" data-reveal>
       <div class="container">
         <div class="section-header">
           <span class="section-kicker" data-i18n="bookingKicker">অনলাইন সিরিয়াল</span>
@@ -367,7 +367,7 @@
     </section>
 
     <!-- ৬. জিজ্ঞাসা -->
-    <section id="faq" class="section faq-section">
+    <section id="faq" class="section faq-section" data-reveal>
       <div class="container">
         <div class="section-header">
           <span class="section-kicker" data-i18n="faqKicker">জিজ্ঞাসা</span>
