@@ -4,6 +4,7 @@
   var WA_INTL = '8801834534613';
   var currentLang = localStorage.getItem('dmnu_lang') || 'bn';
   var selectedMode = 'jashore';
+  var selectedCareCat = 'all';
 
   var TEXT = {
     bn: {
@@ -13,55 +14,93 @@
       navSchedule: 'সময়সূচি',
       navCare: 'চিকিৎসাসেবা',
       navChambers: 'চেম্বার',
+      navAbout: 'পরিচিতি',
       navSerial: 'সিরিয়াল',
-      navFaq: 'প্রশ্নোত্তর',
+      navFaq: 'জিজ্ঞাসা',
       langSwitch: 'English',
       headerCta: 'সিরিয়াল নিন',
-      workplace: 'আর্মি মেডিকেল কলেজ যশোর (সহকারী অধ্যাপক)',
+      workplaceChip: 'সহকারী অধ্যাপক • আর্মি মেডিকেল কলেজ যশোর',
       heroName: 'ডাঃ মোঃ নাসির উদ্দীন',
       heroSpec: 'নাক, কান ও গলা রোগ বিশেষজ্ঞ ও হেড-নেক সার্জন',
-      heroDeg: 'এম.বি.বি.এস (ঢাবি), ডি.এল.ও (বিএসএমএমইউ) — নাক, কান, গলা এবং হেড-নেক সার্জারি বিভাগ',
-      heroBmdc: 'বিএমডিসি রেজি: A-89593 • ১০ বছরের অভিজ্ঞতা',
+      heroDeg: 'এম.বি.বি.এস (ঢাবি), ডি.এল.ও (বিএসএমএমইউ)',
+      heroDept: 'নাক, কান, গলা এবং হেড-নেক সার্জারি বিভাগ — আর্মি মেডিকেল কলেজ যশোর',
+      miniJashoreTitle: 'যশোর: জেনেসিস হাসপাতাল',
+      miniJashoreTime: 'শনি–বৃহঃ • বিকাল ৪:০০ – রাত ৮:০০',
+      miniJashoreFee: 'নতুন ৳৭০০ • ফলো-আপ ৳৬০০',
+      miniKaliganjTitle: 'কালীগঞ্জ: সিটি মেডিকেল',
+      miniKaliganjTime: 'প্রতি শুক্রবার • সকাল ১০:০০ – বিকাল ৩:০০',
+      miniKaliganjFee: 'নতুন ৳৬০০ • ফলো-আপ ৳৫০০',
       btnSerial: 'অনলাইন সিরিয়াল নিন',
-      btnWhatsapp: 'সরাসরি কল: ০১৮৩৪-৫৩৪৬১৩',
-      heroWaNote: 'জেনেসিস হাসপাতাল ফোন: ০১৭১৫-২৫৫৫৫৫, ০১৭৯৫-২৫৫৫৫২ • WhatsApp সিরিয়াল: ০১৮৩৪-৫৩৪৬১৩',
-      scheduleTitle: 'সাপ্তাহিক রোগী দেখার সময়সূচি ও চেম্বার',
-      scheduleSub: 'শুক্রবার ছাড়া প্রতিদিন বিকাল ৪:০০ – রাত ৮:০০ যশোরে; প্রতি শুক্রবার সকাল ১০:০০ – বিকাল ৩:০০ কালীগঞ্জে রোগী দেখেন।',
-      jashoreTag: 'যশোর চেম্বার (৬ দিন)',
+      btnCall: 'কল: ০১৮৩৪-৫৩৪৬১৩',
+      btnWaHero: 'WhatsApp মেসেজ',
+      heroNote: 'জেনেসিস হাসপাতাল ফোন: ০১৭১৫-২৫৫৫৫৫, ০১৭৯৫-২৫৫৫৫২, ০২-৪৭৭৭৬১৪৭৪, ০২-৪৭৯৭৬৯৪১৪',
+      chipBmdc: 'BMDC: A-89593',
+      chipExp: '১০ বছরের অভিজ্ঞতা',
+      scheduleKicker: 'দুই জেলার চেম্বার',
+      scheduleTitle: 'সাপ্তাহিক সময়সূচি, ফি ও অবস্থান',
+      scheduleSub: 'শুক্রবার ছাড়া সপ্তাহের ৬ দিন যশোরে এবং প্রতি শুক্রবার কালীগঞ্জে রোগী দেখেন।',
+      jashoreTag: 'চেম্বার ১ • শনি – বৃহস্পতি',
       jashoreHosp: 'জেনেসিস হাসপাতাল, যশোর',
-      jashoreDays: 'শনি – বৃহঃ: বিকাল ৪:০০ – রাত ৮:০০',
-      jashoreHours: 'শুক্রবার বন্ধ • সিরিয়াল শুরু: ১ দিন আগে সকাল ৮:১৫ – রাত ৮:১৫',
-      jashoreFees: 'নতুন রোগী: ৳৭০০ • ফলো-আপ: ৳৬০০ (৯০ দিনের মধ্যে)',
-      jashoreAddr: '১৬২/১, হযরত গরীবশাহ রোড (ফাতেমা হাসপাতালের বিপরীতে), যশোর সদর।',
-      jashoreCall: 'সিরিয়াল (যশোর): ০১৮৩৪-৫৩৪৬১৩',
-      kaliganjTag: 'কালীগঞ্জ চেম্বার (শুক্রবার)',
+      jashoreAddr: '১৬২/১, হযরত গরীবশাহ রোড (ফাতেমা হাসপাতালের বিপরীতে), যশোর সদর',
+      tblDays: 'দিন',
+      tblTime: 'রোগী দেখার সময়',
+      tblNew: 'নতুন রোগী ফি',
+      tblFollow: 'ফলো-আপ ফি',
+      tblSerialPhone: 'সিরিয়াল ও হটলাইন',
+      jashoreDays: 'শনি – বৃহস্পতি (শুক্রবার বন্ধ)',
+      jashoreTime: 'বিকাল ৪:০০ – রাত ৮:০০',
+      jashoreNewFee: '৳৭০০',
+      jashoreFollowFee: '৳৬০০ (৯০ দিনের মধ্যে)',
+      jashorePhones: '০১৮৩৪-৫৩৪৬১৩ • ০১৭১৫-২৫৫৫৫৫',
+      jashoreNote: 'সিরিয়াল খোলা: প্রতিটি সেশনের ১ দিন আগে সকাল ৮:১৫ – রাত ৮:১৫ পর্যন্ত।',
+      kaliganjTag: 'চেম্বার ২ • প্রতি শুক্রবার',
       kaliganjHosp: 'সিটি মেডিকেল অ্যান্ড ডায়াগনস্টিক সেন্টার',
+      kaliganjAddr: 'মেইন বাস স্ট্যান্ড, কালীগঞ্জ, ঝিনাইদহ',
       kaliganjDays: 'প্রতি শুক্রবার',
-      kaliganjHours: 'সকাল ১০:০০ – বিকাল ৩:০০ • সিরিয়াল ১ দিন আগে সকাল ৯:২৯ থেকে',
-      kaliganjFees: 'নতুন রোগী: ৳৬০০ • ফলো-আপ: ৳৫০০ (৫০ দিনের মধ্যে)',
-      kaliganjAddr: 'মেইন বাস স্ট্যান্ড, কালীগঞ্জ, ঝিনাইদহ।',
-      kaliganjCall: 'সিরিয়াল (কালীগঞ্জ): ০১৮৩৪-৫৩৪৬১৩',
-      mapBtn: 'ম্যাপে দেখুন',
-      careTitle: 'যে সকল রোগের চিকিৎসা করা হয়',
-      careIntro: 'নাক, কান, গলা ও হেড-নেক অঞ্চলের সাধারণ ও সার্জিক্যাল সমস্যায় আধুনিক পরীক্ষা এবং চিকিৎসা পরামর্শ দেওয়া হয়।',
-      carePrivacy: 'প্রতিটি রোগীর সমস্যা মনোযোগ দিয়ে শুনে সঠিক পরীক্ষা, ওষুধ কিংবা প্রয়োজন অনুযায়ী অপারেশনের দিকনির্দেশনা দেওয়া হয়।',
+      kaliganjTime: 'সকাল ১০:০০ – বিকাল ৩:০০',
+      kaliganjNewFee: '৳৬০০',
+      kaliganjFollowFee: '৳৫০০ (৫০ দিনের মধ্যে)',
+      kaliganjPhones: '০১৮৩৪-৫৩৪৬১৩ (কল / WhatsApp)',
+      kaliganjNote: 'সিরিয়াল খোলা: প্রতিটি সেশনের ১ দিন আগে সকাল ৯:২৯ – রাত ৮:২৯ পর্যন্ত।',
+      btnBookThis: 'এই চেম্বারে সিরিয়াল',
+      btnMap: 'Google Maps-এ দেখুন',
+      careKicker: 'ইএনটি সেবাসমূহ',
+      careTitle: 'যে সকল রোগের চিকিৎসা ও অপারেশন করা হয়',
+      careSub: 'প্রয়োজন অনুযায়ী ক্যাটাগরি বেছে রোগ ও চিকিৎসার বিস্তারিত দেখুন।',
+      tabAll: 'সবগুলো (৮)',
+      tabEar: 'কান',
+      tabNose: 'নাক ও সাইনাস',
+      tabThroat: 'গলা ও হেড-নেক',
       careItems: [
-        { num: '01', mode: 'jashore', title: 'গলা ব্যথা, টনসিল ও এডেনয়েডের সমস্যা', desc: 'বারবার গলা ব্যথা, ঢোক গিলতে কষ্ট, শিশুদের নাক ডাকা ও বড় টনসিল বা এডেনয়েডের চিকিৎসা।' },
-        { num: '02', mode: 'jashore', title: 'মুখগহ্বর, মুখমণ্ডল ও জিহ্বার ক্ষত ও টিউমার', desc: 'মুখের ভেতর ও জিহ্বার দীর্ঘদিনের ঘা, সাদা দাগ বা সন্দেহজনক টিউমারের পরীক্ষা ও সার্জারি।' },
-        { num: '03', mode: 'jashore', title: 'কান পাকা, কান থেকে পুঁজ পড়া, কম শোনা, কানে ভোঁ ভোঁ শব্দ', desc: 'দীর্ঘদিনের কান পাকা, কানে সংক্রমণ, শ্রবণশক্তি হ্রাস এবং কানে ভোঁ ভোঁ শব্দ হওয়ার চিকিৎসা।' },
-        { num: '04', mode: 'jashore', title: 'নাকের অ্যালার্জি, সাইনোসাইটিস, নাক দিয়ে রক্ত পড়া', desc: 'সকালবেলা হাঁচি, নাক বন্ধ থাকা, সাইনাসের মাথাব্যথা এবং নাক দিয়ে রক্ত পড়ার চিকিৎসা।' },
-        { num: '05', mode: 'jashore', title: 'কণ্ঠস্বর বসে যাওয়া ও কণ্ঠনালির পলিপ ও টিউমার', desc: 'দীর্ঘদিন গলা ভাঙা, স্বর পরিবর্তন এবং ভোকাল কর্ডের পলিপ বা টিউমারের মূল্যায়ন।' },
-        { num: '06', mode: 'jashore', title: 'নাকের হাড় বাঁকা, মাংস বৃদ্ধি, পলিপ ও টিউমার', desc: 'ডিএনএস (DNS), নাসাল পলিপ ও নাকে মাংস বৃদ্ধির কারণে শ্বাসকষ্টের চিকিৎসা ও সার্জারি।' },
-        { num: '07', mode: 'jashore', title: 'নাক, কান, গলায় কিছু আটকে গেলে বের করা', desc: 'শিশুদের নাক-কানে পুঁতি, বীজ বা গলায় মাছের কাঁটা আটকে গেলে নিরাপদে অপসারণ।' },
-        { num: '08', mode: 'jashore', title: 'কানের পর্দা লাগানো ও মাস্টয়েড অপারেশন', desc: 'দীর্ঘদিনের কান পাকা রোগীর কানের পর্দা জোড়া লাগানো (টিমপ্যানোপ্লাস্টি) ও মাস্টয়েড অপারেশন।' }
+        { num: '০১', cat: 'throat', title: 'গলা ব্যথা, টনসিল ও এডেনয়েডের সমস্যা', desc: 'বারবার গলা ব্যথা, ঢোক গিলতে কষ্ট, শিশুদের নাক ডাকা ও বড় টনসিল বা এডেনয়েডের চিকিৎসা।' },
+        { num: '০২', cat: 'throat', title: 'মুখগহ্বর, মুখমণ্ডল ও জিহ্বার ক্ষত ও টিউমার', desc: 'মুখের ভেতর ও জিহ্বার দীর্ঘদিনের ঘা, সাদা দাগ বা সন্দেহজনক টিউমারের পরীক্ষা ও সার্জারি।' },
+        { num: '০৩', cat: 'ear', title: 'কান পাকা, কান থেকে পুঁজ পড়া, কম শোনা, কানে ভোঁ ভোঁ শব্দ', desc: 'দীর্ঘদিনের কান পাকা, কানে সংক্রমণ, শ্রবণশক্তি হ্রাস এবং কানে ভোঁ ভোঁ শব্দ হওয়ার চিকিৎসা।' },
+        { num: '০৪', cat: 'nose', title: 'নাকের অ্যালার্জি, সাইনোসাইটিস, নাক দিয়ে রক্ত পড়া', desc: 'সকালবেলা হাঁচি, নাক বন্ধ থাকা, সাইনাসের মাথাব্যথা এবং নাক দিয়ে রক্ত পড়ার চিকিৎসা।' },
+        { num: '০৫', cat: 'throat', title: 'কণ্ঠস্বর বসে যাওয়া ও কণ্ঠনালির পলিপ ও টিউমার', desc: 'দীর্ঘদিন গলা ভাঙা, স্বর পরিবর্তন এবং ভোকাল কর্ডের পলিপ বা টিউমারের মূল্যায়ন।' },
+        { num: '০৬', cat: 'nose', title: 'নাকের হাড় বাঁকা, মাংস বৃদ্ধি, পলিপ ও টিউমার', desc: 'ডিএনএস (DNS), নাসাল পলিপ ও নাকে মাংস বৃদ্ধির কারণে শ্বাসকষ্টের চিকিৎসা ও সার্জারি।' },
+        { num: '০৭', cat: 'ear', title: 'নাক, কান, গলায় কিছু আটকে গেলে বের করা', desc: 'শিশুদের নাক-কানে পুঁতি, বীজ বা গলায় মাছের কাঁটা আটকে গেলে নিরাপদে অপসারণ।' },
+        { num: '০৮', cat: 'ear', title: 'কানের পর্দা লাগানো ও মাস্টয়েড অপারেশন', desc: 'দীর্ঘদিনের কান পাকা রোগীর কানের পর্দা জোড়া লাগানো (টিমপ্যানোপ্লাস্টি) ও মাস্টয়েড অপারেশন।' }
       ],
-      careBook: 'সিরিয়াল →',
-      bookingTitle: 'অনলাইন সিরিয়াল ফরম',
-      bookingSub: 'নিচে পছন্দের চেম্বার বেছে নিলে সেই চেম্বারের নির্দিষ্ট তারিখ ও সেশন অটো চলে আসবে। সাবমিট করলে WhatsApp-এ সিরিয়াল বার্তা তৈরি হবে।',
-      modeJashore: 'যশোর চেম্বার (জেনেসিস)',
-      modeJashoreSub: 'শনি–বৃহঃ • বিকাল ৪–৮টা • ৳৭০০',
+      aboutKicker: 'চিকিৎসক পরিচিতি',
+      aboutTitle: 'যোগ্যতা, কর্মস্থল ও অভিজ্ঞতা',
+      aboutP1: 'ডাঃ মোঃ নাসির উদ্দীন ঢাকা বিশ্ববিদ্যালয় থেকে এম.বি.বি.এস এবং বঙ্গবন্ধু শেখ মুজিব মেডিকেল বিশ্ববিদ্যালয় (বিএসএমএমইউ) থেকে ডি.এল.ও ডিগ্রি অর্জন করেছেন।',
+      aboutP2: 'বর্তমানে তিনি আর্মি মেডিকেল কলেজ, যশোর-এর নাক, কান, গলা এবং হেড-নেক সার্জারি বিভাগে সহকারী অধ্যাপক হিসেবে কর্মরত আছেন।',
+      aboutP3: 'গত ১০ বছর ধরে তিনি বাংলা ও ইংরেজি মাধ্যমে রোগীদের নাক, কান, গলা এবং হেড-নেক অঞ্চলের মেডিকেল ও সার্জিক্যাল চিকিৎসা পরামর্শ দিয়ে আসছেন।',
+      tl1T: 'সহকারী অধ্যাপক — নাক, কান, গলা ও হেড-নেক সার্জারি বিভাগ',
+      tl1S: 'আর্মি মেডিকেল কলেজ যশোর (বর্তমান কর্মস্থল)',
+      tl2T: '১০ বছরের ক্লিনিক্যাল ও সার্জিক্যাল অভিজ্ঞতা',
+      tl2S: 'বিএমডিসি রেজিঃ নং: A-89593 (যাচাইকৃত)',
+      tl3T: 'ডি.এল.ও (DLO) — অটোল্যারিঙ্গোলজি',
+      tl3S: 'বঙ্গবন্ধু শেখ মুজিব মেডিকেল বিশ্ববিদ্যালয় (বিএসএমএমইউ)',
+      tl4T: 'এম.বি.বি.এস (MBBS)',
+      tl4S: 'ঢাকা বিশ্ববিদ্যালয় (ঢাবি)',
+      bookingKicker: 'অনলাইন সিরিয়াল',
+      bookingTitle: 'চেম্বার, তারিখ ও সেশন বেছে সিরিয়াল দিন',
+      bookingSub: 'চেম্বার বাছলে সেই চেম্বারের নির্দিষ্ট তারিখ ও সময় অটো আসবে। ফরম জমা দিলে WhatsApp-এ তথ্য তৈরি হয়ে যাবে।',
+      modeJashore: 'যশোর চেম্বার (জেনেসিস হাসপাতাল)',
+      modeJashoreSub: 'শনি–বৃহঃ • বিকাল ৪–৮টা • ফি ৳৭০০',
       modeKaliganj: 'কালীগঞ্জ চেম্বার (সিটি মেডিকেল)',
-      modeKaliganjSub: 'প্রতি শুক্রবার • সকাল ১০–৩টা • ৳৬০০',
+      modeKaliganjSub: 'প্রতি শুক্রবার • সকাল ১০–৩টা • ফি ৳৬০০',
       lblDate: 'সম্ভাব্য তারিখ *',
       lblSession: 'সেশন / সময় *',
       lblName: 'রোগীর পূর্ণ নাম *',
@@ -72,15 +111,15 @@
       typeFollow: 'পুরাতন / ফলো-আপ',
       lblProblem: 'মূল সমস্যা (সংক্ষেপে)',
       btnSubmitWa: 'WhatsApp-এ সিরিয়াল পাঠান (০১৮৩৪-৫৩৪৬১৩)',
-      asideTitle: 'চেম্বারের নিয়ম ও প্রস্তুতি',
+      asideTitle: 'চেম্বারে আসার প্রস্তুতি ও নিয়ম',
       asideItems: [
-        'যশোর সিরিয়াল: ০১৮৩৪-৫৩৪৬১৩ • জেনেসিস হাসপাতাল: ০১৭১৫-২৫৫৫৫৫',
-        'কালীগঞ্জ সিরিয়াল (প্রতি শুক্রবার): ০১৮৩৪-৫৩৪৬১৩ (সিটি মেডিকেল)',
-        'পূর্ববর্তী প্রেসক্রিপশন, অডিওমেট্রি / এক্স-রে রিপোর্ট থাকলে সাথে আনুন',
-        'নির্ধারিত সেশনের ১৫–২০ মিনিট আগে চেম্বারে উপস্থিত থাকুন'
+        'আগের প্রেসক্রিপশন, অডিওমেট্রি বা এক্স-রে রিপোর্ট থাকলে সাথে আনুন',
+        'বর্তমানে ব্যবহৃত ওষুধের তালিকা বা পাতা সাথে রাখুন',
+        'যশোর সিরিয়াল: সেশনের ১ দিন আগে সকাল ৮:১৫ – রাত ৮:১৫',
+        'কালীগঞ্জ সিরিয়াল: সেশনের ১ দিন আগে সকাল ৯:২৯ – রাত ৮:২৯'
       ],
-      asideOnlineTitle: 'পরামর্শ ফি তথ্য',
-      asideOnlineDesc: 'যশোর: নতুন ৳৭০০, ফলো-আপ ৳৬০০ (৯০ দিনের মধ্যে) • কালীগঞ্জ: নতুন ৳৬০০, ফলো-আপ ৳৫০০ (৫০ দিনের মধ্যে)',
+      asideBoxTitle: 'সরাসরি ফোনে সিরিয়াল ও সহায়তা',
+      faqKicker: 'জিজ্ঞাসা',
       faqTitle: 'সাধারণ প্রশ্ন ও উত্তর',
       faqQ1: 'কীভাবে সিরিয়াল কনফার্ম করব?',
       faqA1: 'উপরের ফরমে চেম্বার (যশোর বা কালীগঞ্জ), তারিখ ও সেশন বেছে WhatsApp-এ সিরিয়াল পাঠান অথবা সরাসরি ০১৮৩৪-৫৩৪৬১৩ নম্বরে কল করুন।',
@@ -89,8 +128,8 @@
       faqQ3: 'পরামর্শ ফি ও ফলো-আপ নিয়ম কী?',
       faqA3: 'যশোরে নতুন রোগী ৳৭০০ এবং ৯০ দিনের মধ্যে ফলো-আপ ৳৬০০। কালীগঞ্জে নতুন রোগী ৳৬০০ এবং ৫০ দিনের মধ্যে ফলো-আপ ৳৫০০।',
       faqQ4: 'চেম্বারে আসার সময় কী সাথে আনতে হবে?',
-      faqA4: 'আগের চিকিৎসা ও অডিওমেট্রি/এক্স-রে/সিটি স্ক্যান রিপোর্ট এবং চলমান ওষুধের তালিকা বা পাতা সাথে আনবেন।',
-      footerRole: 'এম.বি.বি.এস (ঢাবি), ডি.এল.ও (বিএসএমএমইউ) • বিএমডিসি রেজি: A-89593',
+      faqA4: 'পূর্ববর্তী প্রেসক্রিপশন, অডিওমেট্রি/এক্স-রে/সিটি স্ক্যান রিপোর্ট এবং চলমান ওষুধের নাম সাথে আনবেন।',
+      footerRole: 'এম.বি.বি.এস (ঢাবি), ডি.এল.ও (বিএসএমএমইউ) • সহকারী অধ্যাপক, আর্মি মেডিকেল কলেজ যশোর',
       footerNotice: 'এই ওয়েবসাইটের তথ্য রোগীর সচেতনতা ও চেম্বার সময়সূচি জানার জন্য; জরুরি অবস্থায় নিকটস্থ হাসপাতালে যোগাযোগ করুন।',
       footerCreditLabel: 'ডিজাইন ও ডেভলপড বাই',
       stickyCall: 'কল: ০১৮৩৪-৫৩৪৬১৩',
@@ -103,55 +142,93 @@
       navSchedule: 'Schedule',
       navCare: 'Treatments',
       navChambers: 'Chambers',
+      navAbout: 'About',
       navSerial: 'Serial',
       navFaq: 'FAQ',
       langSwitch: 'বাংলা',
       headerCta: 'Book Serial',
-      workplace: 'Army Medical College Jashore (Assistant Professor)',
+      workplaceChip: 'Assistant Professor • Army Medical College Jashore',
       heroName: 'Dr. Md. Nasir Uddin',
       heroSpec: 'ENT Specialist & Head-Neck Surgeon',
-      heroDeg: 'MBBS (DU), DLO (BSMMU) — Dept. of ENT & Head-Neck Surgery',
-      heroBmdc: 'BMDC Reg. No: A-89593 • 10 Years Experience',
+      heroDeg: 'MBBS (DU), DLO (BSMMU)',
+      heroDept: 'Dept. of ENT & Head-Neck Surgery — Army Medical College Jashore',
+      miniJashoreTitle: 'Jashore: Genesis Hospital',
+      miniJashoreTime: 'Sat–Thu • 4:00 PM – 8:00 PM',
+      miniJashoreFee: 'New ৳700 • Follow-up ৳600',
+      miniKaliganjTitle: 'Kaliganj: City Medical',
+      miniKaliganjTime: 'Friday • 10:00 AM – 3:00 PM',
+      miniKaliganjFee: 'New ৳600 • Follow-up ৳500',
       btnSerial: 'Book Online Serial',
-      btnWhatsapp: 'Call Desk: 01834-534613',
-      heroWaNote: 'Genesis Hospital Desk: 01715-255555, 01795-255552 • Serial & WhatsApp: 01834-534613',
-      scheduleTitle: 'Weekly Visiting Schedule & Chambers',
-      scheduleSub: 'Sat–Thu (4:00 PM – 8:00 PM) at Genesis Hospital, Jashore; Every Friday (10:00 AM – 3:00 PM) at City Medical, Kaliganj.',
-      jashoreTag: 'Jashore Chamber (6 Days)',
+      btnCall: 'Call: 01834-534613',
+      btnWaHero: 'WhatsApp',
+      heroNote: 'Genesis Hospital Phone: 01715-255555, 01795-255552, 02-477761474, 02-479769414',
+      chipBmdc: 'BMDC: A-89593',
+      chipExp: '10 Years Experience',
+      scheduleKicker: 'Two District Chambers',
+      scheduleTitle: 'Weekly Schedule, Fees & Locations',
+      scheduleSub: 'Seeing patients 6 days a week in Jashore Sadar and every Friday in Kaliganj.',
+      jashoreTag: 'Chamber 1 • Sat – Thu',
       jashoreHosp: 'Genesis Hospital, Jashore',
-      jashoreDays: 'Sat – Thu: 4:00 PM – 8:00 PM',
-      jashoreHours: 'Closed Friday • Booking opens 1 day prior (8:15 AM – 8:15 PM)',
-      jashoreFees: 'New Visit: ৳700 • Follow-up: ৳600 (within 90 days)',
-      jashoreAddr: '162/1, Hazrat Garib Shah Road (Opposite Fatema Hospital), Jashore Sadar.',
-      jashoreCall: 'Serial (Jashore): 01834-534613',
-      kaliganjTag: 'Kaliganj Chamber (Friday)',
+      jashoreAddr: '162/1, Hazrat Garib Shah Road (Opposite Fatema Hospital), Jashore Sadar',
+      tblDays: 'Days',
+      tblTime: 'Visiting Hours',
+      tblNew: 'New Visit Fee',
+      tblFollow: 'Follow-up Fee',
+      tblSerialPhone: 'Serial & Hotline',
+      jashoreDays: 'Sat – Thu (Closed Friday)',
+      jashoreTime: '4:00 PM – 8:00 PM',
+      jashoreNewFee: '৳700',
+      jashoreFollowFee: '৳600 (within 90 days)',
+      jashorePhones: '01834-534613 • 01715-255555',
+      jashoreNote: 'Booking opens 1 day prior from 8:15 AM to 8:15 PM.',
+      kaliganjTag: 'Chamber 2 • Every Friday',
       kaliganjHosp: 'City Medical & Diagnostic Center',
+      kaliganjAddr: 'Main Bus Stand, Kaliganj, Jhenaidah',
       kaliganjDays: 'Every Friday',
-      kaliganjHours: '10:00 AM – 3:00 PM • Booking opens 1 day prior (9:29 AM – 8:29 PM)',
-      kaliganjFees: 'New Visit: ৳600 • Follow-up: ৳500 (within 50 days)',
-      kaliganjAddr: 'Main Bus Stand, Kaliganj, Jhenaidah.',
-      kaliganjCall: 'Serial (Kaliganj): 01834-534613',
-      mapBtn: 'View Map',
-      careTitle: 'ENT & Head-Neck Conditions Treated',
-      careIntro: 'Evidence-based clinical evaluation, outpatient procedures, and ENT surgery.',
-      carePrivacy: 'Careful clinical assessment and transparent medical or surgical planning for every patient.',
+      kaliganjTime: '10:00 AM – 3:00 PM',
+      kaliganjNewFee: '৳600',
+      kaliganjFollowFee: '৳500 (within 50 days)',
+      kaliganjPhones: '01834-534613 (Call / WhatsApp)',
+      kaliganjNote: 'Booking opens 1 day prior from 9:29 AM to 8:29 PM.',
+      btnBookThis: 'Book This Chamber',
+      btnMap: 'View on Google Maps',
+      careKicker: 'ENT Treatments',
+      careTitle: 'Conditions Treated & Surgeries',
+      careSub: 'Filter by area to review outpatient evaluations and surgical ENT procedures.',
+      tabAll: 'All (8)',
+      tabEar: 'Ear',
+      tabNose: 'Nose & Sinus',
+      tabThroat: 'Throat & Head-Neck',
       careItems: [
-        { num: '01', mode: 'jashore', title: 'Sore Throat, Tonsillitis & Adenoid Problems', desc: 'Recurrent throat infection, swallowing pain, snoring in children, and enlarged tonsils/adenoids.' },
-        { num: '02', mode: 'jashore', title: 'Oral Cavity, Facial & Tongue Lesions or Tumors', desc: 'Evaluation and management for chronic mouth ulcers, white patches, and head-neck lumps.' },
-        { num: '03', mode: 'jashore', title: 'Ear Discharge, Hearing Loss & Tinnitus', desc: 'Care for chronic ear infection, pus discharge, hearing reduction, and ringing sensations.' },
-        { num: '04', mode: 'jashore', title: 'Nasal Allergy, Sinusitis & Epistaxis', desc: 'Targeted care for allergic sneezing, blocked nose, sinus headache, and nosebleeds.' },
-        { num: '05', mode: 'jashore', title: 'Hoarseness, Vocal Cord Polyps & Laryngeal Tumors', desc: 'Endoscopic evaluation of prolonged voice change and vocal cord growths.' },
-        { num: '06', mode: 'jashore', title: 'Deviated Septum, Turbinate Hypertrophy & Polyps', desc: 'Medical and surgical management for chronic nasal blockage (DNS / polyps).' },
-        { num: '07', mode: 'jashore', title: 'Foreign Body Removal (Ear, Nose & Throat)', desc: 'Safe office removal of beads, seeds, or fish bones from ear, nose, or throat.' },
-        { num: '08', mode: 'jashore', title: 'Tympanoplasty & Mastoid Surgery', desc: 'Surgical repair of perforated eardrum and mastoid surgery for chronic ear disease.' }
+        { num: '01', cat: 'throat', title: 'Sore Throat, Tonsillitis & Adenoid Problems', desc: 'Recurrent throat infection, swallowing pain, snoring in children, and enlarged tonsils/adenoids.' },
+        { num: '02', cat: 'throat', title: 'Oral Cavity, Facial & Tongue Lesions or Tumors', desc: 'Evaluation and surgery for chronic mouth ulcers, white patches, and head-neck lumps.' },
+        { num: '03', cat: 'ear', title: 'Ear Discharge, Hearing Loss & Tinnitus', desc: 'Care for chronic ear infection, pus discharge, hearing loss, and ringing sensations.' },
+        { num: '04', cat: 'nose', title: 'Nasal Allergy, Sinusitis & Epistaxis', desc: 'Diagnosis and treatment for allergic sneezing, blocked nose, sinus headache, and nosebleeds.' },
+        { num: '05', cat: 'throat', title: 'Hoarseness, Vocal Cord Polyps & Laryngeal Tumors', desc: 'Evaluation of prolonged voice change and benign or suspicious laryngeal growths.' },
+        { num: '06', cat: 'nose', title: 'Deviated Septum, Turbinate Hypertrophy & Polyps', desc: 'Medical and surgical management for chronic nasal blockage (DNS / polyps).' },
+        { num: '07', cat: 'ear', title: 'Foreign Body Removal (Ear, Nose & Throat)', desc: 'Safe office removal of stuck beads, seeds, or fish bones from ear, nose, or throat.' },
+        { num: '08', cat: 'ear', title: 'Tympanoplasty & Mastoid Surgery', desc: 'Surgical repair of perforated eardrum and mastoid surgery for chronic ear disease.' }
       ],
-      careBook: 'Book →',
-      bookingTitle: 'Online Serial Form',
-      bookingSub: 'Select a chamber below to filter upcoming dates and sessions automatically. Submitting prepares your WhatsApp serial request.',
-      modeJashore: 'Jashore Chamber (Genesis)',
-      modeJashoreSub: 'Sat–Thu • 4:00–8:00 PM • ৳700',
+      aboutKicker: 'About Physician',
+      aboutTitle: 'Qualifications, Appointment & Experience',
+      aboutP1: 'Dr. Md. Nasir Uddin graduated (MBBS) from the University of Dhaka and earned his DLO in Otolaryngology from BSMMU.',
+      aboutP2: 'He currently serves as Assistant Professor in the Department of ENT & Head-Neck Surgery at Army Medical College Jashore.',
+      aboutP3: 'With 10 years of experience, he provides consultation in Bangla and English for ear, nose, throat, and head-neck disorders.',
+      tl1T: 'Assistant Professor — Dept. of ENT & Head-Neck Surgery',
+      tl1S: 'Army Medical College Jashore (Current Post)',
+      tl2T: '10 Years Clinical & Surgical Experience',
+      tl2S: 'BMDC Registration: A-89593 (Verified)',
+      tl3T: 'DLO — Otolaryngology',
+      tl3S: 'Bangabandhu Sheikh Mujib Medical University (BSMMU)',
+      tl4T: 'MBBS',
+      tl4S: 'University of Dhaka (DU)',
+      bookingKicker: 'Online Serial',
+      bookingTitle: 'Select Chamber, Date & Session',
+      bookingSub: 'Selecting a chamber filters valid upcoming dates and sessions automatically. Submit to open WhatsApp.',
+      modeJashore: 'Jashore Chamber (Genesis Hospital)',
+      modeJashoreSub: 'Sat–Thu • 4:00–8:00 PM • Fee ৳700',
       modeKaliganj: 'Kaliganj Chamber (City Medical)',
-      modeKaliganjSub: 'Friday • 10:00 AM–3:00 PM • ৳600',
+      modeKaliganjSub: 'Friday • 10:00 AM–3:00 PM • Fee ৳600',
       lblDate: 'Visiting Date *',
       lblSession: 'Session / Time *',
       lblName: 'Patient Full Name *',
@@ -162,26 +239,26 @@
       typeFollow: 'Follow-up Patient',
       lblProblem: 'Brief Symptoms',
       btnSubmitWa: 'Send Serial on WhatsApp (01834-534613)',
-      asideTitle: 'Booking Rules & Preparation',
+      asideTitle: 'Preparation & Booking Rules',
       asideItems: [
-        'Jashore Serial Desk: 01834-534613 • Genesis Hospital: 01715-255555',
-        'Kaliganj Serial Desk (Fridays): 01834-534613 (City Medical)',
         'Bring previous prescriptions, audiometry, X-ray, or CT reports if done',
-        'Please arrive 15–20 minutes prior to your scheduled session'
+        'Carry your current medication list or strips',
+        'Jashore booking opens 1 day prior: 8:15 AM – 8:15 PM',
+        'Kaliganj booking opens 1 day prior: 9:29 AM – 8:29 PM'
       ],
-      asideOnlineTitle: 'Consultation Fee Summary',
-      asideOnlineDesc: 'Jashore: New ৳700, Follow-up ৳600 (within 90 days) • Kaliganj: New ৳600, Follow-up ৳500 (within 50 days)',
+      asideBoxTitle: 'Direct Phone Helpline',
+      faqKicker: 'FAQ',
       faqTitle: 'Frequently Asked Questions',
       faqQ1: 'How do I confirm my serial?',
-      faqA1: 'Choose Jashore or Kaliganj in the form above, pick your date and session to send on WhatsApp, or call 01834-534613 directly.',
+      faqA1: 'Select Jashore or Kaliganj in the form above, pick your date and session to send on WhatsApp, or call 01834-534613 directly.',
       faqQ2: 'Which days are the two chambers open?',
       faqA2: 'Genesis Hospital Jashore runs Sat–Thu from 4:00 PM to 8:00 PM. City Medical Kaliganj runs every Friday from 10:00 AM to 3:00 PM.',
       faqQ3: 'What are the consultation and follow-up fees?',
-      faqA3: 'At Jashore: New ৳700, follow-up ৳600 (90 days). At Kaliganj: New ৳600, follow-up ৳500 (50 days).',
+      faqA3: 'At Jashore: New ৳700, follow-up ৳600 (within 90 days). At Kaliganj: New ৳600, follow-up ৳500 (within 50 days).',
       faqQ4: 'What should I bring to the chamber?',
-      faqA4: 'Previous prescriptions, hearing/audiometry tests, X-ray/CT reports, and your current list of medicines.',
-      footerRole: 'MBBS (DU), DLO (BSMMU) • BMDC Reg: A-89593',
-      footerNotice: 'Information on this site is for patient guidance and scheduling only; visit an emergency department for urgent care.',
+      faqA4: 'Bring previous prescriptions, hearing/audiometry tests, X-ray/CT reports, and current medicine details.',
+      footerRole: 'MBBS (DU), DLO (BSMMU) • Asst. Professor, Army Medical College Jashore',
+      footerNotice: 'Information on this website is intended for patient awareness and chamber scheduling only; in emergencies, visit a hospital emergency room.',
       footerCreditLabel: 'Design & Developed by',
       stickyCall: 'Call 01834-534613',
       stickyWa: 'Online Serial'
@@ -239,7 +316,7 @@
         return { open: true, text: isEn ? 'Open Now in Kaliganj (City Medical) • Until 3:00 PM' : 'এখন কালীগঞ্জে রোগী দেখছেন (সিটি মেডিকেল) • বিকাল ৩টা পর্যন্ত' };
       }
       if (h < 10) {
-        return { open: false, text: isEn ? 'Friday in Kaliganj • Opens 10:00 AM – 3:00 PM' : 'আজ শুক্রবার কালীগঞ্জ চেম্বার • সকাল ১০টা – বিকাল ৩টা বসবেন' };
+        return { open: false, text: isEn ? 'Friday in Kaliganj • Opens 10:00 AM – 3:00 PM' : 'আজ শুক্রবার কালীগঞ্জ চেম্বার • সকাল ১০টা – বিকাল ৩টা' };
       }
       return { open: false, text: isEn ? 'Closed Now • Next: Saturday 4:00 PM in Jashore' : 'এখন বন্ধ • আগামীকাল শনি বিকাল ৪টায় যশোরে বসবেন' };
     }
@@ -247,7 +324,7 @@
       return { open: true, text: isEn ? 'Open Now in Jashore (Genesis Hospital) • Until 8:00 PM' : 'এখন যশোরে রোগী দেখছেন (জেনেসিস হাসপাতাল) • রাত ৮টা পর্যন্ত' };
     }
     if (h < 16) {
-      return { open: false, text: isEn ? 'Today in Jashore (Genesis Hospital) • Opens 4:00 PM – 8:00 PM' : 'আজ যশোর চেম্বার • বিকাল ৪:০০ – রাত ৮:০০ পর্যন্ত বসবেন' };
+      return { open: false, text: isEn ? 'Today in Jashore (Genesis Hospital) • Opens 4:00 PM – 8:00 PM' : 'আজ যশোর চেম্বার • বিকাল ৪:০০ – রাত ৮:০০' };
     }
     var nextWd = (wd + 1) % 7;
     if (nextWd === 5) {
@@ -262,47 +339,36 @@
     var isEn = currentLang === 'en';
     var order = [6, 0, 1, 2, 3, 4, 5];
     var names = {
-      0: isEn ? 'Sunday' : 'রবিবার',
-      1: isEn ? 'Monday' : 'সোমবার',
-      2: isEn ? 'Tuesday' : 'মঙ্গলবার',
-      3: isEn ? 'Wednesday' : 'বুধবার',
-      4: isEn ? 'Thursday' : 'বৃহঃ',
-      5: isEn ? 'Friday' : 'শুক্রবার',
-      6: isEn ? 'Saturday' : 'শনিবার'
+      0: isEn ? 'Sun' : 'রবিবার', 1: isEn ? 'Mon' : 'সোমবার', 2: isEn ? 'Tue' : 'মঙ্গলবার',
+      3: isEn ? 'Wed' : 'বুধবার', 4: isEn ? 'Thu' : 'বৃহঃ', 5: isEn ? 'Fri' : 'শুক্রবার', 6: isEn ? 'Sat' : 'শনিবার'
     };
 
     el.innerHTML = order.map(function (wd) {
       var isKaliganj = wd === 5;
       var isToday = wd === now.weekday;
       var place = isKaliganj ? (isEn ? 'Kaliganj' : 'কালীগঞ্জ') : (isEn ? 'Jashore' : 'যশোর');
-      var time = isKaliganj ? (isEn ? '10 AM – 3 PM' : '১০টা – ৩টা') : (isEn ? '4:00 – 8 PM' : '৪টা – ৮টা');
-      var todayBadge = isToday ? '<span class="week-today-tag">' + (isEn ? 'Today' : 'আজ') + '</span>' : '';
+      var time = isKaliganj ? (isEn ? '10 AM–3 PM' : '১০টা–৩টা') : (isEn ? '4–8 PM' : '৪টা–৮টা');
+      var badge = isToday ? '<span class="week-today-tag">' + (isEn ? 'Today' : 'আজ') + '</span>' : '';
       return '<div class="week-cell ' + (isKaliganj ? 'is-kaliganj ' : '') + (isToday ? 'is-today' : '') + '">' +
         '<span class="week-day">' + names[wd] + '</span>' +
         '<span class="week-place">' + place + '</span>' +
-        '<span class="week-time">' + time + '</span>' +
-        todayBadge +
+        '<span class="week-time num">' + time + '</span>' +
+        badge +
         '</div>';
     }).join('');
   }
 
-  function renderCareList() {
-    var el = document.getElementById('care-list');
+  function renderCareGrid() {
+    var el = document.getElementById('care-grid');
     if (!el) return;
     var t = TEXT[currentLang];
     el.innerHTML = t.careItems.map(function (item) {
-      return '<li class="care-row">' +
-        '<span class="care-num">' + item.num + '</span>' +
-        '<div class="care-body"><h3>' + item.title + '</h3><p>' + item.desc + '</p></div>' +
-        '<a href="#booking" class="care-book-link" data-preselect-mode="' + item.mode + '">' + t.careBook + '</a>' +
-        '</li>';
+      var hidden = selectedCareCat !== 'all' && item.cat !== selectedCareCat ? 'is-hidden' : '';
+      return '<article class="care-item ' + hidden + '" data-cat="' + item.cat + '">' +
+        '<div class="care-icon-box">' + item.num + '</div>' +
+        '<div><h3>' + item.title + '</h3><p>' + item.desc + '</p></div>' +
+        '</article>';
     }).join('');
-
-    el.querySelectorAll('[data-preselect-mode]').forEach(function (a) {
-      a.addEventListener('click', function () {
-        selectBookingMode(a.getAttribute('data-preselect-mode'));
-      });
-    });
   }
 
   function getUpcomingDates(mode, count) {
@@ -341,8 +407,8 @@
 
     if (hint) {
       hint.textContent = selectedMode === 'kaliganj'
-        ? (isEn ? 'Kaliganj Chamber (City Medical) • Every Friday 10:00 AM – 3:00 PM • Fee: ৳600 (Follow-up ৳500)' : 'কালীগঞ্জ চেম্বার (সিটি মেডিকেল) • প্রতি শুক্রবার সকাল ১০:০০ – বিকাল ৩:০০ • ফি: নতুন ৳৬০০ / ফলো-আপ ৳৫০০')
-        : (isEn ? 'Jashore Chamber (Genesis Hospital) • Sat–Thu 4:00 PM – 8:00 PM • Fee: ৳700 (Follow-up ৳600)' : 'যশোর চেম্বার (জেনেসিস হাসপাতাল) • শনি–বৃহঃ বিকাল ৪:০০ – রাত ৮:০০ • ফি: নতুন ৳৭০০ / ফলো-আপ ৳৬০০');
+        ? (isEn ? 'Kaliganj Chamber (City Medical) • Every Friday 10:00 AM – 3:00 PM • New ৳600 / Follow-up ৳500' : 'কালীগঞ্জ চেম্বার (সিটি মেডিকেল) • প্রতি শুক্রবার সকাল ১০:০০ – বিকাল ৩:০০ • ফি: নতুন ৳৬০০ / ফলো-আপ ৳৫০০')
+        : (isEn ? 'Jashore Chamber (Genesis Hospital) • Sat–Thu 4:00 PM – 8:00 PM • New ৳700 / Follow-up ৳600' : 'যশোর চেম্বার (জেনেসিস হাসপাতাল) • শনি–বৃহঃ বিকাল ৪:০০ – রাত ৮:০০ • ফি: নতুন ৳৭০০ / ফলো-আপ ৳৬০০');
     }
 
     if (dateSel) {
@@ -375,7 +441,7 @@
       asideUl.innerHTML = t.asideItems.map(function (line) { return '<li>' + escapeHtml(line) + '</li>'; }).join('');
     }
 
-    renderCareList();
+    renderCareGrid();
     var now = getDhakaNow();
     renderWeekStrip(now);
 
@@ -419,20 +485,15 @@
       });
     }
 
-    var revealEls = document.querySelectorAll('[data-reveal]');
-    if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            io.unobserve(entry.target);
-          }
+    document.querySelectorAll('.care-tab-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        selectedCareCat = btn.getAttribute('data-cat') || 'all';
+        document.querySelectorAll('.care-tab-btn').forEach(function (b) {
+          b.classList.toggle('is-active', b === btn);
         });
-      }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
-      revealEls.forEach(function (el) { io.observe(el); });
-    } else {
-      revealEls.forEach(function (el) { el.classList.add('is-visible'); });
-    }
+        renderCareGrid();
+      });
+    });
 
     document.querySelectorAll('.mode-btn').forEach(function (btn) {
       btn.addEventListener('click', function () { selectBookingMode(btn.getAttribute('data-mode')); });
